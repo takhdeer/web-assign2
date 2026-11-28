@@ -275,7 +275,7 @@
     </footer>
 
     <!-- about dialog -->
-    <dialog id="about" class="m-auto w-full max-w-2xl rounded-3xl p-0 shadow-2xl backdrop:bg-stone-900/60">
+    <dialog id="about" class="m-auto w-full max-w-3xl rounded-3xl p-0 shadow-2xl backdrop:bg-stone-900/60">
         <form method="dialog" class="relative p-8">
             <button type="submit" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-xl text-stone-500 hover:bg-stone-100">
                 &times;
@@ -307,13 +307,20 @@
                 <section class="mt-8">
                     <h3 class="text-sm font-semibold uppercase tracking-wide text-teal-950">Developer's</h3>
                     <ul class="mt-3 grid gap-3 sm:grid-cols-2">
-                        <li class="rounded-xl border border-stone-200 p-4">
-                            <p class="font-semibold text-stone-800">Takhdeer Grewal</p>
-                            <a href="https://github.com/takhdeer" target="_blank" rel="noopener" class="text-sm text-orange-700 hover:underline">github.com/takhdeer</a>
+                        <li class="flex items-center gap-4 rounded-xl border border-stone-200 p-4">
+                            <!-- Citation https://www.w3schools.com/tags/att_img_loading.asp-->
+                            <img src="images/takhdeer-cropped-v2.jpg" alt="Takhdeer Grewal" loading="lazy" class="h-24 w-24 shrink-0 rounded-md object-cover object-top">
+                            <div>
+                                <p class="font-semibold text-stone-800">Takhdeer Grewal</p>
+                                <a href="https://github.com/takhdeer" target="_blank" rel="noopener" class="text-sm text-orange-700 hover:underline">github.com/takhdeer</a>
+                            </div>
                         </li>
-                        <li class="rounded-xl border border-stone-200 p-4">
-                            <p class="font-semibold text-stone-800">Aaron Arrieta</p>
-                            <a href="https://github.com/AaronArrieta" target="_blank" rel="noopener" class="text-sm text-orange-700 hover:underline">github.com/AaronArrieta</a>
+                        <li class="flex items-center gap-4 rounded-xl border border-stone-200 p-4">
+                            <img src="images/aaron.JPG" alt="Aaron Arrieta" loading="lazy" class="h-24 w-24 shrink-0 rounded-md object-cover">
+                            <div>
+                                <p class="font-semibold text-stone-800">Aaron Arrieta</p>
+                                <a href="https://github.com/AaronArrieta" target="_blank" rel="noopener" class="text-sm text-orange-700 hover:underline">github.com/AaronArrieta</a>
+                            </div>
                         </li>
                     </ul>
                 </section>
