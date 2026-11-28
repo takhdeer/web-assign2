@@ -375,6 +375,9 @@
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
@@ -401,6 +404,9 @@
   }
   .min-h-screen {
     min-height: 100vh;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
@@ -643,8 +649,23 @@
   .bg-white {
     background-color: var(--color-white);
   }
+  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/DSCF0034\.jpg\'\)\] {
+    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/DSCF0034.jpg');
+  }
+  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/DSCF0038\.jpg\'\)\] {
+    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/DSCF0038.jpg');
+  }
+  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/hero-bg\.jpg\'\)\] {
+    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/hero-bg.jpg');
+  }
   .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/hero-bg\.png\'\)\] {
     background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/hero-bg.png');
+  }
+  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/images\/DSCF0038\.JPG\'\)\] {
+    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/images/DSCF0038.JPG');
+  }
+  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/images\/DSCF0038\.jpg\'\)\] {
+    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/images/DSCF0038.jpg');
   }
   .bg-cover {
     background-size: cover;

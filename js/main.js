@@ -97,14 +97,14 @@ const main = document.querySelector('main')
 function updateRemoveButtons(productId) {
     const quantity = getItemQuantity(productId);
     document
-        .querySelectorAll(`button[aria-label="Remove from cart"][data-id="${productId}"]`)
+        .querySelectorAll(`button[data-action="remove"][data-id="${productId}"]`)
         .forEach(btn => { btn.hidden = quantity === 0; });
 }
 
 // Add / Remove from Cart functionality
 main.addEventListener('click', (e) => {
-    const addBtn = e.target.closest('button[aria-label="Add to cart"]');
-    const removeBtn = e.target.closest('button[aria-label="Remove from cart"]');
+    const addBtn = e.target.closest('button[data-action="add"]');
+    const removeBtn = e.target.closest('button[data-action="remove"]');
     const btn = addBtn ?? removeBtn;
     if (btn === null) { return }
 

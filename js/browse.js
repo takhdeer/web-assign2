@@ -113,7 +113,6 @@ function renderActiveFilters() {
         remove.className = "remove-filter flex h-5 w-5 items-center justify-center rounded-full text-brand-700 hover:bg-brand-100 cursor-pointer";
         remove.dataset.key = chip.key;
         remove.dataset.value = chip.value;
-        remove.setAttribute("aria-label", "Remove filter " + chip.label);
         remove.innerHTML = "&times;";
 
         tag.appendChild(remove);

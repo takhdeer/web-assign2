@@ -27,6 +27,7 @@
                 </ul>
                 
                 <a  data-view="cart" class="relative flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/15">
+                    <img src="images/shopping-cart.svg" alt="" class="pointer-events-none h-5 w-5 object-contain">
                     Cart
                     <span id="cart-count" class="hidden font-semibold text-cream"></span>
                 </a>
@@ -37,7 +38,7 @@
 
         <!-- home view -->
         <article id="home" class="view">
-            <section id="intro" class="font-['Ancizar_Serif',serif] relative left-1/2 -mt-8 w-screen -translate-x-1/2 bg-[linear-gradient(rgba(0,0,0,0.5)),url('../images/hero-bg.png')] bg-cover bg-center px-8 py-40 text-center font-bold text-white">
+            <section id="intro" class="font-['Ancizar_Serif',serif] relative left-1/2 -mt-8 w-screen -translate-x-1/2 bg-[linear-gradient(rgba(0,0,0,0.5)),url('../images/hero-bg.jpg')] bg-cover bg-center px-8 py-40 text-center font-bold text-white">
                 <h1 class="mb-6 text-6xl">Randy's FW 2026</h1>
                 <p>Shop Randy's Fall Winter 2026 Collection, handpicked by Randy.</p>
                 <button data-view="browse" ="shop-now-btn" class="mt-15 mx-auto my-8 block rounded-[0.6vw] bg-orange-700 px-8 py-3 text-lg font-normal text-white hover:bg-orange-800 cursor-pointer font-semibold">Shop Now</button>
@@ -79,7 +80,7 @@
                         <summary class="flex cursor-pointer list-none items-center justify-between py-2 font-semibold [&::-webkit-details-marker]:hidden">Product Name <span class="text-stone-400 transition-transform group-open:rotate-180">&#9662;</span></summary>
                         <div class="pb-3 pt-1">
                             <!-- Citation: https://www.w3schools.com/accessibility/accessibility_labels.php-->
-                            <input id="filter-name" type="search" placeholder="Search products" aria-label="Product name" class="w-full border border-stone-300 px-3 py-2 text-sm rounded-lg">
+                            <input id="filter-name" type="search" placeholder="Search products" class="w-full border border-stone-300 px-3 py-2 text-sm rounded-lg">
                         </div>
                     </details>
 
@@ -107,9 +108,9 @@
                         <summary class="flex cursor-pointer list-none items-center justify-between py-2 font-semibold [&::-webkit-details-marker]:hidden">Price <span class="text-stone-400 transition-transform group-open:rotate-180">&#9662;</span></summary>
                         <div class="pb-3 pt-1">
                             <div class="flex items-center gap-2">
-                                <input id="filter-price-over" type="number" min="0" step="0.01" placeholder="Min" aria-label="Minimum price" class="w-full border border-stone-300 px-3 py-2 text-sm rounded-lg">
+                                <input id="filter-price-over" type="number" min="0" step="0.01" placeholder="Min" class="w-full border border-stone-300 px-3 py-2 text-sm rounded-lg">
                                 <span class="text-stone-500">–</span>
-                                <input id="filter-price-under" type="number" min="0" step="0.01" placeholder="Max" aria-label="Maximum price" class="w-full border border-stone-300 px-3 py-2 text-sm rounded-lg">
+                                <input id="filter-price-under" type="number" min="0" step="0.01" placeholder="Max" class="w-full border border-stone-300 px-3 py-2 text-sm rounded-lg">
                             </div>
                         </div>
                     </details>
@@ -276,7 +277,7 @@
     <!-- about dialog -->
     <dialog id="about" class="m-auto w-full max-w-2xl rounded-3xl p-0 shadow-2xl backdrop:bg-stone-900/60">
         <form method="dialog" class="relative p-8">
-            <button type="submit" aria-label="Close" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-xl text-stone-500 hover:bg-stone-100">
+            <button type="submit" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-xl text-stone-500 hover:bg-stone-100">
                 &times;
             </button>
 
