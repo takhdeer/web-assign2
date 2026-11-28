@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 600 600" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <!-- handle, basket outline, and basket grid -->
+    <path stroke-width="35" d="M125 141L205 173L233.5 239H677L598 486H318L233.5 239M261 319H651.5M291 406.5H623.5M396 239V486M521.5 239V486" />
+    <!-- lower frame -->
+    <path stroke-width="29" d="M301 486L271 568H597" />
+    <!-- wheels -->
+    <circle stroke-width="29" cx="327.5" cy="622.5" r="41" />
+    <circle stroke-width="29" cx="537" cy="622" r="41" />
+</svg>

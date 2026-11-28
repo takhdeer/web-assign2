@@ -20,7 +20,7 @@ export function createAddButton(product) {
     button.type = "button";
     button.className = "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-600 text-lg text-white hover:bg-brand-700";
     button.dataset.id = product.id;
-    button.setAttribute("aria-label", "Add to cart");
+    button.dataset.action = "add";
     button.textContent = "+";
     return button;
 }
@@ -32,7 +32,7 @@ export function createRemoveButton(product) {
     button.hidden = getItemQuantity(String(product.id)) === 0;
     button.className = "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-700 text-lg text-white hover:bg-red-800";
     button.dataset.id = product.id;
-    button.setAttribute("aria-label", "Remove from cart");
+    button.dataset.action = "remove";
     button.textContent = "−";
     return button;
 }
@@ -63,9 +63,6 @@ export function createStarRating(rating) {
 
     wrapper.appendChild(completedSpan);
     wrapper.appendChild(emptySpan);
-
-    wrapper.setAttribute("role", "img");
-    wrapper.setAttribute("aria-label", "Rated " + rating + " out of 5");
 
     return wrapper;
 }
