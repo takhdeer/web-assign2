@@ -26,8 +26,8 @@
                     <li><button type="button" id="about-open" class="nav-link cursor-pointer">About</button></li>
                 </ul>
                 
-                <a  data-view="cart" class="relative flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/15">
-                    <img src="images/shopping-cart.svg" alt="" class="pointer-events-none h-5 w-5 object-contain">
+                <a  data-view="cart" class="relative flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/15 cursor-pointer">
+                    <img src="images/shopping-cart.svg" alt="" class="cursor-pointer w-5 object-contain">
                     Cart
                     <span id="cart-count" class="hidden font-semibold text-cream"></span>
                 </a>
@@ -227,14 +227,14 @@
                 <div id="cart-items" class="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white lg:col-span-2"></div>
 
                 <!-- shipping selector -->
-                <div id="cart-shipping" class="rounded-lg border border-gray-200 bg-white p-4">
-                    <label id="shipping-label" class="mb-2 block font-medium text-gray-900">Shipping destination</label>
+                <div id="cart-shipping" class="rounded-lg border border-gray-200 bg-white p-4 place-self-start w-full">
+                    <label id="shipping-label" class="mb-2 block font-medium text-gray-900 py-2">Shipping destination</label>
                     <select id="shipping-destination" class="w-full rounded-lg border border-gray-200 p-2 cursor-pointer">
                         <option value="CAN">Canada</option>
                         <option value="US">US</option>
                         <option value="INT">International</option>
                     </select>
-                    <label id="shipping-label" class="mb-2 block font-medium text-gray-900">Shipping Type</label>
+                    <label id="shipping-label" class="mb-2 block font-medium text-gray-900 py-2">Shipping Type</label>
                     <select id="shipping-type" class="w-full rounded-lg border border-gray-200 p-2 cursor-pointer">
                         <option value="STAN">Standard</option>
                         <option value="EXP">Express</option>
