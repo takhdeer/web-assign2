@@ -34,7 +34,6 @@
     --color-stone-900: oklch(21.6% 0.006 56.043);
     --color-white: #fff;
     --spacing: 0.25rem;
-    --container-2xl: 42rem;
     --container-3xl: 48rem;
     --container-7xl: 80rem;
     --text-xs: 0.75rem;
@@ -376,9 +375,6 @@
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
-  .h-4 {
-    height: calc(var(--spacing) * 4);
-  }
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
@@ -387,9 +383,6 @@
   }
   .h-12 {
     height: calc(var(--spacing) * 12);
-  }
-  .h-16 {
-    height: calc(var(--spacing) * 16);
   }
   .h-24 {
     height: calc(var(--spacing) * 24);
@@ -412,9 +405,6 @@
   .min-h-screen {
     min-height: 100vh;
   }
-  .w-4 {
-    width: calc(var(--spacing) * 4);
-  }
   .w-5 {
     width: calc(var(--spacing) * 5);
   }
@@ -424,9 +414,6 @@
   .w-12 {
     width: calc(var(--spacing) * 12);
   }
-  .w-16 {
-    width: calc(var(--spacing) * 16);
-  }
   .w-24 {
     width: calc(var(--spacing) * 24);
   }
@@ -435,9 +422,6 @@
   }
   .w-screen {
     width: 100vw;
-  }
-  .max-w-2xl {
-    max-width: var(--container-2xl);
   }
   .max-w-3xl {
     max-width: var(--container-3xl);
@@ -542,6 +526,9 @@
   :where(.divide-stone-100 > :not(:last-child)) {
     border-color: var(--color-stone-100);
   }
+  .place-self-start {
+    place-self: start;
+  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -608,6 +595,10 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
+  }
   .border-brand-200 {
     border-color: var(--color-brand-200);
   }
@@ -662,23 +653,8 @@
   .bg-white {
     background-color: var(--color-white);
   }
-  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/DSCF0034\.jpg\'\)\] {
-    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/DSCF0034.jpg');
-  }
-  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/DSCF0038\.jpg\'\)\] {
-    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/DSCF0038.jpg');
-  }
   .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/hero-bg\.jpg\'\)\] {
     background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/hero-bg.jpg');
-  }
-  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/hero-bg\.png\'\)\] {
-    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/hero-bg.png');
-  }
-  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/images\/DSCF0038\.JPG\'\)\] {
-    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/images/DSCF0038.JPG');
-  }
-  .bg-\[linear-gradient\(rgba\(0\,0\,0\,0\.5\)\)\,url\(\'\.\.\/images\/images\/DSCF0038\.jpg\'\)\] {
-    background-image: linear-gradient(rgba(0,0,0,0.5)),url('../images/images/DSCF0038.jpg');
   }
   .bg-cover {
     background-size: cover;

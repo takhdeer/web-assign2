@@ -36,7 +36,7 @@ function createProductRow(product) {
 
     const price = document.createElement('p');
     price.id = 'price';
-    price.textContent = product.price;
+    price.textContent = '$' + product.price;
     info.appendChild(price);
 
     const quantity = document.createElement('p');
@@ -121,6 +121,16 @@ export function renderCartView(products) {
     const cartContainer = document.querySelector('#cart-items');
     cartContainer.textContent = "";
     
+    if (getCart().length === 0) {
+        const cartEmpty = document.createElement("p");
+        cartEmpty.className = "p-10 text-center text-stone-500";
+        cartEmpty.textContent = "Your cart is empty.";
+        cartContainer.appendChild(cartEmpty);
+
+        renderCartSummary(products);
+        return;
+    }
+
     const cartProducts = getProduct(products);
     for (const product of cartProducts) {
         const productRow = createProductRow(product);
