@@ -21,42 +21,96 @@ function getProduct(products) {
 }
 
 function createProductRow(product) {
+    const quantity = getItemQuantity(String(product.id));
 
-    const imgLink = createProductLink(product, "view");
+    const imgLink = createProductLink(product, "block h-24 w-24 shrink-0 overflow-hidden rounded-lg border-2 border-brand-200 bg-white p-1 transition hover:border-brand-500");
     const img = document.createElement('img');
-    img.src = product.thumbnail; 
+    img.src = product.thumbnail;
     img.alt = product.title;
+    img.className = "pointer-events-none h-full w-full rounded-md object-cover";
     imgLink.appendChild(img);
 
+    // info: title, category, unit price
     const info = document.createElement("div");
+    info.className = "min-w-0 flex-1";
 
-    const titleLink = createProductLink(product, "view");
+    const titleLink = createProductLink(product, "block truncate font-semibold text-gray-900 hover:text-brand-600");
     titleLink.textContent = product.title;
     info.appendChild(titleLink);
 
+    const category = document.createElement('p');
+    category.className = "text-sm capitalize text-stone-500";
+    category.textContent = product.category;
+    info.appendChild(category);
+
     const price = document.createElement('p');
-    price.id = 'price';
-    price.textContent = '$' + product.price;
+    price.className = "mt-1 text-sm text-stone-600";
+    price.textContent = formatMoney(product.price) + " each";
     info.appendChild(price);
 
-    const quantity = document.createElement('p');
-    quantity.id = 'quantity';
-    quantity.textContent = getItemQuantity(String(product.id));
-    info.appendChild(quantity);
-
+    // quanity control
     const actions = document.createElement("div");
-    actions.className = "flex shrink-0 items-center gap-2";
+    actions.className = "flex shrink-0 items-center gap-3 rounded-full border border-gray-200 bg-stone-50 p-1";
+    const qty = document.createElement('span');
+    qty.className = "w-6 text-center font-semibold text-gray-900";
+    qty.textContent = quantity;
     actions.appendChild(createRemoveButton(product));
+    actions.appendChild(qty);
     actions.appendChild(createAddButton(product));
-    info.appendChild(actions);
+
+    // line subtotal
+    const subtotal = document.createElement('p');
+    subtotal.className = "w-24 shrink-0 text-right text-lg font-bold text-brand-700";
+    subtotal.textContent = formatMoney(product.price * quantity);
+
+    // controls div
+    const controls = document.createElement("div");
+    controls.className = "flex items-center justify-between gap-4 sm:justify-end";
+    controls.appendChild(actions);
+    controls.appendChild(subtotal);
 
     const row = document.createElement("div");
-    row.className = "flex items-center gap-3 p-4";
-    row.appendChild(imgLink);
-    row.appendChild(info);
-    row.appendChild(actions);
+    row.className = "flex flex-col gap-4 p-4 transition hover:bg-brand-50/50 sm:flex-row sm:items-center";
+    const main = document.createElement("div");
+    main.className = "flex min-w-0 flex-1 items-center gap-4";
+    main.appendChild(imgLink);
+    main.appendChild(info);
+    row.appendChild(main);
+    row.appendChild(controls);
 
     return row;
+}
+
+function createEmptyCart() {
+    const wrapper = document.createElement("div");
+    wrapper.className = "flex flex-col items-center gap-3 px-6 py-14 text-center";
+
+    const icon = document.createElement("div");
+    icon.className = "flex h-20 w-20 items-center justify-center rounded-full bg-brand-500 ring-8 ring-brand-100";
+    const cartImg = document.createElement("img");
+    cartImg.src = "images/shopping-cart.svg";
+    cartImg.alt = "";
+    cartImg.className = "w-10 -translate-x-0.5";
+    icon.appendChild(cartImg);
+    wrapper.appendChild(icon);
+
+    const heading = document.createElement("h3");
+    heading.className = "mt-2 text-xl font-bold text-gray-900";
+    heading.textContent = "Your cart is feeling a little light";
+    wrapper.appendChild(heading);
+
+    const message = document.createElement("p");
+    message.className = "max-w-sm text-stone-500";
+    message.textContent = "Nothing in here yet. Have a look around and add something you love!";
+    wrapper.appendChild(message);
+
+    const browseBtn = document.createElement("a");
+    browseBtn.dataset.view = "browse";
+    browseBtn.className = "mt-3 cursor-pointer rounded-full bg-brand-600 px-6 py-2 font-semibold text-white shadow-sm transition hover:bg-brand-700 hover:shadow-md";
+    browseBtn.textContent = "Start shopping";
+    wrapper.appendChild(browseBtn);
+
+    return wrapper;
 }
 
 function calculateMerchandiseTotal(products) {
@@ -122,10 +176,7 @@ export function renderCartView(products) {
     cartContainer.textContent = "";
     
     if (getCart().length === 0) {
-        const cartEmpty = document.createElement("p");
-        cartEmpty.className = "p-10 text-center text-stone-500";
-        cartEmpty.textContent = "Your cart is empty.";
-        cartContainer.appendChild(cartEmpty);
+        cartContainer.appendChild(createEmptyCart());
 
         renderCartSummary(products);
         return;
