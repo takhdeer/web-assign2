@@ -9,6 +9,16 @@ const viewIDs = {
     cart: "cart"
 };
 
+const baseTitle = "Shop Randy's FW 2026";
+
+// page names shown in the browser tab (home uses just the base title)
+const viewTitles = {
+    category: "Category",
+    browse: "Browse",
+    product: "Product",
+    cart: "Cart"
+};
+
 export function showView(viewName) {
     const selectedID = viewIDs[viewName];
 
@@ -21,6 +31,14 @@ export function showView(viewName) {
     // show selected view
     const selected = document.querySelector("#" + selectedID);
     selected.classList.remove("hidden");
+
+    // update the document title
+    const pageName = viewTitles[viewName];
+    if (pageName === undefined) {
+        document.title = baseTitle;
+    } else {
+        document.title = pageName + " | " + baseTitle;
+    }
 
     //scrolls to top of page (https://www.w3schools.com/jsref/met_win_scrollto.asp)
     window.scrollTo(0,0);
