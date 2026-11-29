@@ -19,18 +19,18 @@ function findThumbnail(products, category) {
 function createCategoryTile(category, thumbnail) {
     const link = document.createElement("a");
     link.href = "#";
-    link.className = "block";
+    link.className = "group block";
     link.dataset.view = "browse";
     link.dataset.category = category;
 
     const img = document.createElement("img");
     img.src = thumbnail;
     img.alt = category;
-    img.className = "pointer-events-none aspect-square w-full rounded-2xl bg-white object-contain p-4";
+    img.className = "aspect-square w-full rounded-2xl bg-white object-contain p-4 shadow-sm transition group-hover:shadow-lg pointer-events-none";
     link.appendChild(img);
 
     const name = document.createElement("p");
-    name.className = "pointer-events-none mt-3 text-center font-semibold capitalize";
+    name.className = "pointer-events-none mt-3 text-center font-semibold capitalize group-hover:text-brand-700";
     name.textContent = category;
     link.appendChild(name);
 
