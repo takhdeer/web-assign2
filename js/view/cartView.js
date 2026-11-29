@@ -23,7 +23,7 @@ function getProduct(products) {
 function createProductRow(product) {
     const quantity = getItemQuantity(String(product.id));
 
-    const imgLink = createProductLink(product, "block h-24 w-24 shrink-0 overflow-hidden rounded-lg border-2 border-brand-200 bg-white p-1 transition hover:border-brand-500");
+    const imgLink = createProductLink(product, "block h-24 w-24 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white p-1");
     const img = document.createElement('img');
     img.src = product.thumbnail;
     img.alt = product.title;
